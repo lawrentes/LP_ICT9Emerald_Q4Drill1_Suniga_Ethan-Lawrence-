@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Consumption Classifier</title>
+
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family:monospace ;
+            text-align: center;
+            margin-top: 80px;
+            background-color: rgb(246, 255, 233);
+        }
+
+        .container{
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 2px ridge rgb(255, 178, 140);
+        }
+        .inverted-image {
+             filter: invert(100%); 
+        }
+
+        input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+
+        button{
+            padding: 8px 15px;
+        }
+
+        .output{
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        p{
+            color: aliceblue;
+
+
+        }
+    </style>
+</head>
+<body>
+<div class="p-3 border rounded bg-dark h-200 mb-3, col-8 mx-auto d-block bg-opacity-75" class="container">
+ <h2 style="color: aliceblue;"> Electricity Consumption  Classifier</h2>
+ <img src="egg.png" style="width: 60px;" class="inverted-image">
+ <br>
+ <h2 style="color: aliceblue;"> kWh </h2>
+ <br>
+ <input type="number" id="voltage" placeholder="Input kilowatt per hour">
+ <br>
+
+ <button class="btn btn-warning" onclick="evaluateScore()">Consumption Classification </button>
+
+    <div class="output">
+<p id="status"></p>
+<p id="usage"> </p>
+    </div>
+</div>
+
+<script> 
+    function evaluateScore(){
+        var elecScore =document.getElementById("voltage").value;
+
+        if(elecScore === ""){
+         alert("Please enter a value.")
+        return;
+    }
+
+        elecScore= Number(elecScore)
+    var elecStatus = "";
+
+    if(elecScore >= 300){
+    elecStatus = "High Electricity Usage"
+    }else{ elecStatus = "Typical Electricity Usage"}
+
+    var category = "";
+
+
+    if(elecScore >= 500){
+        category="[Very High Consumption]"
+    }else if(elecScore >=301){
+        category="[High Consumption]";
+    }else if(elecScore >=201){
+        category="[Average Consumption]"
+    }else if(elecScore >=101){
+        category="[Low Consumption]"
+    }else{
+        category="[Lifeline Consumer]"
+    }
+
+    var elecRemark ="";
+
+    switch(category){
+        case "[Very High Consumption]":
+            gradeRemark="Heavy electricity users";
+            break;
+        case "[High Consumption]":
+            gradeRemark="Higher electricity usage";
+            break;
+        case "[Average Consumption]":
+            gradeRemark="Typical electricity usage";
+            break;
+        case "[Low Consumption]":
+            gradeRemark="Normal residential rate"
+            break;
+        default:
+            gradeRemark="Discounted electricity rates"
+    }
+        
+    document.getElementById("status").innerHTML=elecStatus
+    document.getElementById("usage").innerHTML= "Grade " + category + " " + elecRemark;
+
+
+
+}
+</script>
+
+
+
+
+
+</body>
+</html>
